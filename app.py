@@ -45,7 +45,14 @@ if st.button("Extract Data", key="extract"):
         invoice_data = json.loads(response.output_text)
         df = pd.DataFrame([invoice_data])
         st.dataframe(df)
-        st.download_button("Download CSV", df.to_csv(index=False),
-                           "invoice.csv","text/cvs",on_click = "ignore")
+        
+        csv = df.to_csv(index=False)
+        st.download_button(
+            label="Download CSV",
+            data=csv,
+            file_name="invoice.csv",
+            mime="text/csv"
+        )
+    
     else:
         st.warning("Please upload an invoice first.")
